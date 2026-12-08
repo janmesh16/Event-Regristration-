@@ -1,0 +1,12 @@
+Hello {{ attendee_name }},
+
+There is a status update regarding your special request for {{ event_title }}.
+
+Request Reference: {{ request_reference }}
+Event: {{ event_title }}
+Updated Status: {{ status_message }}
+
+{{ status_guidance }}
+
+Regards,
+Event Organizing Team

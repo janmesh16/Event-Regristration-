@@ -1,0 +1,15 @@
+Hello {{ recipient_name }},
+
+A new attendee special request has been created and queued for staff review.
+
+Request Reference: {{ request_reference }}
+Event: {{ event_title }}
+Category: {{ request_category }}
+Priority: {{ priority }}
+Current Status: {{ status_label }}
+Created At: {{ created_at_display }}
+
+Review in protected administrator portal: {{ admin_link }}
+
+Regards,
+EventFlow Notification System

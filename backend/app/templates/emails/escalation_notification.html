@@ -1,0 +1,34 @@
+{% extends "_base.html" %}
+{% block header_title %}Coordinator Escalation Alert{% endblock %}
+{% block content %}
+<p>Hello {{ recipient_name }},</p>
+<p>An attendee question could not be answered from approved event FAQs and requires coordinator attention.</p>
+
+<div class="details-box">
+  <table class="details-table" role="presentation">
+    <tr>
+      <th>Escalation Reference</th>
+      <td><strong>{{ escalation_reference }}</strong></td>
+    </tr>
+    <tr>
+      <th>Event</th>
+      <td>{{ event_title }}</td>
+    </tr>
+    <tr>
+      <th>Question Category</th>
+      <td>{{ question_category }}</td>
+    </tr>
+    <tr>
+      <th>Escalation Reason</th>
+      <td>{{ escalation_reason }}</td>
+    </tr>
+    <tr>
+      <th>Current Status</th>
+      <td>{{ status_label }}</td>
+    </tr>
+  </table>
+</div>
+
+<p>Please review the escalation record in the protected administrator portal to respond and resolve.</p>
+<a class="cta-btn" href="{{ admin_link }}">Open Escalations Queue</a>
+{% endblock %}

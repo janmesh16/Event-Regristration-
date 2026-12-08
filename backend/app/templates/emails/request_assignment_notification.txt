@@ -1,0 +1,13 @@
+Hello {{ recipient_name }},
+
+You have been assigned to handle a {{ entity_label }} for {{ event_title }}.
+
+Reference: {{ item_reference }}
+Event: {{ event_title }}
+Type / Category: {{ item_category }}
+Current Status: {{ status_label }}
+
+View assignment in protected administrator portal: {{ admin_link }}
+
+Regards,
+EventFlow Notification System

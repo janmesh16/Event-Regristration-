@@ -1,0 +1,27 @@
+{% extends "_base.html" %}
+{% block header_title %}Special Request Received{% endblock %}
+{% block content %}
+<p>Hello {{ attendee_name }},</p>
+<p>We have received your special request associated with your registration for <strong>{{ event_title }}</strong>.</p>
+
+<div class="details-box">
+  <table class="details-table" role="presentation">
+    <tr>
+      <th>Request Reference</th>
+      <td><strong>{{ request_reference }}</strong></td>
+    </tr>
+    <tr>
+      <th>Event</th>
+      <td>{{ event_title }}</td>
+    </tr>
+    <tr>
+      <th>Current Status</th>
+      <td>{{ status_label }}</td>
+    </tr>
+  </table>
+</div>
+
+<p>Your request has been forwarded for review by the event organizing team. Please note that submission of a request does not guarantee automatic approval; our team will review your request and follow up where appropriate.</p>
+<p>Thank you for letting us know.</p>
+<p>Regards,<br />Event Organizing Team</p>
+{% endblock %}

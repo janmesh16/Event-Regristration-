@@ -1,0 +1,38 @@
+{% extends "_base.html" %}
+{% block header_title %}New Special Request Alert{% endblock %}
+{% block content %}
+<p>Hello {{ recipient_name }},</p>
+<p>A new attendee special request has been created and queued for staff review.</p>
+
+<div class="details-box">
+  <table class="details-table" role="presentation">
+    <tr>
+      <th>Request Reference</th>
+      <td><strong>{{ request_reference }}</strong></td>
+    </tr>
+    <tr>
+      <th>Event</th>
+      <td>{{ event_title }}</td>
+    </tr>
+    <tr>
+      <th>Category</th>
+      <td>{{ request_category }}</td>
+    </tr>
+    <tr>
+      <th>Priority</th>
+      <td>{{ priority }}</td>
+    </tr>
+    <tr>
+      <th>Current Status</th>
+      <td>{{ status_label }}</td>
+    </tr>
+    <tr>
+      <th>Created At</th>
+      <td>{{ created_at_display }}</td>
+    </tr>
+  </table>
+</div>
+
+<p>Please open the protected administrator portal to review details and coordinate follow-up.</p>
+<a class="cta-btn" href="{{ admin_link }}">Open Requests Queue</a>
+{% endblock %}

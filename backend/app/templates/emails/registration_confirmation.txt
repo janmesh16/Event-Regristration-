@@ -1,0 +1,19 @@
+Hello {{ attendee_name }},
+
+Your registration for {{ event_title }} has been successfully confirmed.
+
+Registration Details:
+- Registration ID: {{ registration_code }}
+- Status: {{ registration_status }}
+- Event: {{ event_title }}{% if event_code %} ({{ event_code }}){% endif %}
+- Date: {{ event_date_display }}
+- Time: {{ event_time_display }}
+- Venue: {{ venue_name }}
+{% if ticket_type %}- Ticket Type: {{ ticket_type }}
+{% endif %}{% if approved_event_notes %}- Event Information: {{ approved_event_notes }}
+{% endif %}{% if organizer_contact %}- Organizer Contact: {{ organizer_contact }}
+{% endif %}
+Please keep your Registration ID for event check-in. Thank you for registering—we look forward to seeing you.
+
+Regards,
+Event Organizing Team

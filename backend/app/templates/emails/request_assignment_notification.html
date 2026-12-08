@@ -1,0 +1,30 @@
+{% extends "_base.html" %}
+{% block header_title %}Request Assigned to You{% endblock %}
+{% block content %}
+<p>Hello {{ recipient_name }},</p>
+<p>You have been assigned to handle a {{ entity_label }} for <strong>{{ event_title }}</strong>.</p>
+
+<div class="details-box">
+  <table class="details-table" role="presentation">
+    <tr>
+      <th>Reference</th>
+      <td><strong>{{ item_reference }}</strong></td>
+    </tr>
+    <tr>
+      <th>Event</th>
+      <td>{{ event_title }}</td>
+    </tr>
+    <tr>
+      <th>Type / Category</th>
+      <td>{{ item_category }}</td>
+    </tr>
+    <tr>
+      <th>Current Status</th>
+      <td>{{ status_label }}</td>
+    </tr>
+  </table>
+</div>
+
+<p>Please sign in to the protected administrator portal to view full details and internal coordination notes.</p>
+<a class="cta-btn" href="{{ admin_link }}">View Assignment in Portal</a>
+{% endblock %}

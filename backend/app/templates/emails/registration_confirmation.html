@@ -1,0 +1,56 @@
+{% extends "_base.html" %}
+{% block header_title %}Registration Confirmed{% endblock %}
+{% block content %}
+<p>Hello {{ attendee_name }},</p>
+<p>Your registration for <strong>{{ event_title }}</strong> has been successfully confirmed.</p>
+
+<div class="details-box">
+  <table class="details-table" role="presentation">
+    <tr>
+      <th>Registration ID</th>
+      <td><strong>{{ registration_code }}</strong></td>
+    </tr>
+    <tr>
+      <th>Status</th>
+      <td>{{ registration_status }}</td>
+    </tr>
+    <tr>
+      <th>Event</th>
+      <td>{{ event_title }}{% if event_code %} ({{ event_code }}){% endif %}</td>
+    </tr>
+    <tr>
+      <th>Date</th>
+      <td>{{ event_date_display }}</td>
+    </tr>
+    <tr>
+      <th>Time</th>
+      <td>{{ event_time_display }}</td>
+    </tr>
+    <tr>
+      <th>Venue</th>
+      <td>{{ venue_name }}</td>
+    </tr>
+    {% if ticket_type %}
+    <tr>
+      <th>Ticket Type</th>
+      <td>{{ ticket_type }}</td>
+    </tr>
+    {% endif %}
+    {% if approved_event_notes %}
+    <tr>
+      <th>Event Information</th>
+      <td>{{ approved_event_notes }}</td>
+    </tr>
+    {% endif %}
+    {% if organizer_contact %}
+    <tr>
+      <th>Organizer Contact</th>
+      <td>{{ organizer_contact }}</td>
+    </tr>
+    {% endif %}
+  </table>
+</div>
+
+<p>Please keep your Registration ID for event check-in. Thank you for registering—we look forward to seeing you.</p>
+<p>Regards,<br />Event Organizing Team</p>
+{% endblock %}

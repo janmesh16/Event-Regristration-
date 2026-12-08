@@ -1,0 +1,26 @@
+{% extends "_base.html" %}
+{% block header_title %}Special Request Status Update{% endblock %}
+{% block content %}
+<p>Hello {{ attendee_name }},</p>
+<p>There is a status update regarding your special request for <strong>{{ event_title }}</strong>.</p>
+
+<div class="details-box">
+  <table class="details-table" role="presentation">
+    <tr>
+      <th>Request Reference</th>
+      <td><strong>{{ request_reference }}</strong></td>
+    </tr>
+    <tr>
+      <th>Event</th>
+      <td>{{ event_title }}</td>
+    </tr>
+    <tr>
+      <th>Updated Status</th>
+      <td><strong>{{ status_message }}</strong></td>
+    </tr>
+  </table>
+</div>
+
+<p>{{ status_guidance }}</p>
+<p>Regards,<br />Event Organizing Team</p>
+{% endblock %}

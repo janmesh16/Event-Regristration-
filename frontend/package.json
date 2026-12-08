@@ -1,0 +1,27 @@
+{
+  "name": "ai-event-registration-frontend",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Attendee registration interface for AI-Powered Event Registration Assistant (Case Study No. 167)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.0.0",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.5"
+  }
+}

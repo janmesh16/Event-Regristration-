@@ -1,0 +1,14 @@
+Hello {{ attendee_name }},
+
+We have received your special request associated with your registration for {{ event_title }}.
+
+Request Reference: {{ request_reference }}
+Event: {{ event_title }}
+Current Status: {{ status_label }}
+
+Your request has been forwarded for review by the event organizing team. Please note that submission of a request does not guarantee automatic approval; our team will review your request and follow up where appropriate.
+
+Thank you for letting us know.
+
+Regards,
+Event Organizing Team

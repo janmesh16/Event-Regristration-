@@ -1,0 +1,14 @@
+Hello {{ recipient_name }},
+
+An attendee question requires coordinator attention.
+
+Escalation Reference: {{ escalation_reference }}
+Event: {{ event_title }}
+Question Category: {{ question_category }}
+Escalation Reason: {{ escalation_reason }}
+Current Status: {{ status_label }}
+
+Review in protected administrator portal: {{ admin_link }}
+
+Regards,
+EventFlow Notification System
