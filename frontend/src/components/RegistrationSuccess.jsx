@@ -38,7 +38,11 @@ export function RegistrationSuccess({ result, onRegisterAnother }) {
       <p className="success-lead">
         {isDemo
           ? 'Below is a preview of how the backend acknowledgement will appear once Phase 3 API persistence is connected.'
-          : 'Thank you for registering. Please keep your registration reference code for check-in.'}
+          : data?.acknowledgement_status === 'EMAIL_SENT'
+            ? `Thank you for registering. A confirmation email has been sent to ${data?.email}. Please keep your registration reference code for check-in.`
+            : data?.acknowledgement_status === 'EMAIL_QUEUED'
+              ? `Thank you for registering. A confirmation email has been queued for ${data?.email}. Please keep your registration reference code for check-in.`
+              : 'Thank you for registering. Please keep your registration reference code for check-in.'}
       </p>
 
       <dl className="confirmation-details">

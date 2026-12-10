@@ -233,6 +233,28 @@ def _schedule_or_dispatch(db_params: dict, mail_params: dict, notification_id: i
         dispatch_notification_by_id(db_params, mail_params, notification_id)
 
 
+def _dispatch_and_refresh_if_sync(
+    db_params: dict, mail_params: dict, row: dict, created: bool
+) -> dict:
+    """Trigger dispatch and refresh row status when running synchronously."""
+    if created or row.get('delivery_status') == 'pending':
+        _schedule_or_dispatch(db_params, mail_params, int(row['id']))
+        if not mail_params.get('async_dispatch', True):
+            rconn = None
+            try:
+                rconn = get_db_connection(db_params)
+                refreshed = NotificationOutboxModel.get_by_id(rconn, int(row['id']))
+                if refreshed:
+                    row = refreshed
+            finally:
+                if rconn is not None:
+                    try:
+                        rconn.close()
+                    except Exception:
+                        pass
+    return _format_notification_row(row)
+
+
 def process_due_notifications(db_params: dict, mail_params: dict, *, limit: int = 25) -> list[dict]:
     """Process all pending and retry-eligible due notifications from the DB outbox."""
     conn = None
@@ -324,9 +346,7 @@ def notify_registration_confirmed(
             max_retries=int(mail_params.get('max_retries') or 3),
         )
 
-    if created or row.get('delivery_status') == 'pending':
-        _schedule_or_dispatch(db_params, mail_params, int(row['id']))
-    return _format_notification_row(row)
+    return _dispatch_and_refresh_if_sync(db_params, mail_params, row, created)
 
 
 def notify_special_request_created(
@@ -569,9 +589,7 @@ def notify_staff_assignment(
             idempotency_key=idem_key,
             max_retries=int(mail_params.get('max_retries') or 3),
         )
-    if created or row.get('delivery_status') == 'pending':
-        _schedule_or_dispatch(db_params, mail_params, int(row['id']))
-    return _format_notification_row(row)
+    return _dispatch_and_refresh_if_sync(db_params, mail_params, row, created)
 
 
 def notify_special_request_status_update(
@@ -625,9 +643,7 @@ def notify_special_request_status_update(
             idempotency_key=idem_key,
             max_retries=int(mail_params.get('max_retries') or 3),
         )
-    if created or row.get('delivery_status') == 'pending':
-        _schedule_or_dispatch(db_params, mail_params, int(row['id']))
-    return _format_notification_row(row)
+    return _dispatch_and_refresh_if_sync(db_params, mail_params, row, created)
 
 
 def list_admin_notifications(db_params: dict, admin: dict, filters: dict) -> dict:

@@ -37,7 +37,7 @@ class BaseConfig:
 
     # Configurable AI Provider Settings (never hardcode API keys)
     AI_PROVIDER = os.getenv('AI_PROVIDER', 'gemini').strip().lower()
-    AI_MODEL_NAME = os.getenv('AI_MODEL_NAME', 'gemini-2.5-flash').strip()
+    AI_MODEL_NAME = os.getenv('AI_MODEL_NAME', 'gemini-3.5-flash-lite').strip()
     AI_API_KEY = (
         os.getenv('AI_API_KEY')
         or os.getenv('GEMINI_API_KEY')

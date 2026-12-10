@@ -65,10 +65,12 @@ def create_registration():
     result = register_attendee(current_app.config['DB_PARAMS'], validated)
 
     # Phase 8: Enqueue & dispatch registration acknowledgement ONLY AFTER transaction commits
+    mail_params = current_app.config.get('MAIL_PARAMS', {})
+    provider_mode = (mail_params.get('provider') or 'disabled').strip().lower()
     try:
-        notify_registration_confirmed(
+        notif = notify_registration_confirmed(
             current_app.config['DB_PARAMS'],
-            current_app.config.get('MAIL_PARAMS', {}),
+            mail_params,
             event_id=validated['event_id'],
             attendee_id=None,
             registration_code=result['registration_code'],
@@ -76,6 +78,14 @@ def create_registration():
             email=result['email'],
             ticket_type=validated['ticket_type'],
         )
+        if notif and provider_mode != 'disabled':
+            d_status = notif.get('delivery_status')
+            if d_status == 'sent':
+                result['acknowledgement_status'] = 'EMAIL_SENT'
+            elif d_status in ('pending', 'processing'):
+                result['acknowledgement_status'] = 'EMAIL_QUEUED'
+            elif d_status in ('failed', 'retry_scheduled'):
+                result['acknowledgement_status'] = 'EMAIL_FAILED'
     except Exception:
         pass
 

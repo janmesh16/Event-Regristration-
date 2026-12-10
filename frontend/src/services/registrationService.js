@@ -4,7 +4,11 @@ import { DEMO_SCENARIOS, simulateRegistrationResponse } from './registrationMock
 const DEFAULT_TIMEOUT_MS = 10000;
 
 export function getApiBaseUrl() {
+  if (import.meta.env.VITE_USE_DEV_PROXY === 'true') {
+    return '';
+  }
   const configured = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5001';
+  if (configured === '/') return '';
   return configured.replace(/\/+$/, '');
 }
 
